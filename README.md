@@ -15,6 +15,43 @@ npm run demo
 
 ---
 
+## Why this exists
+
+Companies are deploying AI agents that issue refunds, send customer emails and
+write to production databases. When something goes wrong, three questions get
+asked: **what did it do, who authorised it, and can you prove that?**
+
+Most teams answer the first from a log file the operator can edit, cannot answer
+the second at all, and fail the third the moment anyone serious asks.
+
+**A log is not evidence. It is an assertion.**
+
+### The regulatory position, stated accurately
+
+The EU AI Act's high-risk obligations — Article 12 logging, Article 14 human
+oversight — were **deferred, not weakened**. The Digital Omnibus on AI was
+adopted by the European Parliament on 16 June 2026 and approved by the Council on
+29 June 2026, moving Annex III obligations from August 2026 to **2 December
+2027**. General application and the Article 50 transparency duties still took
+effect on 2 August 2026.
+
+Three facts worth knowing:
+
+- **~15 months** remain until the high-risk deadline
+- **78%** of organisations have taken no meaningful compliance steps; over half
+  cannot list the AI systems they run
+- **No finalised technical standard** for Article 12 logging exists yet — the
+  regulation defines an outcome and does not specify a method
+
+Penalties reach €15m or 3% of worldwide turnover.
+
+This repository is a working demonstration of what that outcome looks like when
+someone actually builds it. Commercial context is in **[PITCH.md](PITCH.md)**;
+the meeting choreography is in **[DEMO-SCRIPT.md](DEMO-SCRIPT.md)**.
+
+
+---
+
 ## The demonstration
 
 ```
