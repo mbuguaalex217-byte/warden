@@ -1,0 +1,71 @@
+name: Verify
+
+# Most CI answers "does it build?". This one answers "are the claims in the
+# README still true?" — the tests, the adversary suite, and the demo all run
+# on every push, and the badge means the guarantees hold.
+
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+  # Re-verify weekly. A guarantee nobody re-checks is a guarantee that has
+  # quietly expired.
+  schedule: [{ cron: '0 6 * * 1' }]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      # No install step. Zero runtime dependencies means CI can verify the code
+      # even when a dependency registry is down.
+      - run: node --experimental-strip-types --test test/*.test.ts
+
+  adversary:
+    name: Adversary suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      # Exits non-zero only if an attack survives that was NOT declared as a
+      # known limitation. Documented limits are not regressions.
+      - run: node --experimental-strip-types demo/adversary.ts
+
+  demo:
+    name: Demo runs clean
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: WARDEN_FAST=1 node --experimental-strip-types demo/scenario.ts
+
+  claims:
+    name: README claims match reality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Test count in README matches the suite
+        run: |
+          ACTUAL=$(node --experimental-strip-types --test test/*.test.ts 2>&1 \
+                   | grep -oP '^# pass \K\d+')
+          CLAIMED=$(grep -oP 'npm test.*\*\*\K\d+(?= tests\*\*)' README.md | head -1)
+          echo "README claims $CLAIMED · suite reports $ACTUAL"
+          if [ "$ACTUAL" != "$CLAIMED" ]; then
+            echo "::error::README says $CLAIMED tests, suite has $ACTUAL. Update the README."
+            exit 1
+          fi
+      - name: No runtime dependencies
+        run: |
+          DEPS=$(node -e "console.log(Object.keys(require('./package.json').dependencies||{}).length)")
+          [ "$DEPS" = "0" ] || { echo "::error::Runtime dependencies appeared: $DEPS"; exit 1; }
+          echo "OK — zero runtime dependencies"
