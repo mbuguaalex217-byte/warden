@@ -7,7 +7,7 @@ records — and then pushed past every boundary of it. Watch what stops it, and
 watch the audit log refuse to be rewritten afterwards.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/warden && cd warden
+git clone https://github.com/mbuguaalex217-byte/warden && cd warden
 npm run demo
 ```
 
