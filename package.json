@@ -1,0 +1,29 @@
+{
+  "name": "warden",
+  "version": "0.1.0",
+  "description": "A governed agent runtime. Agents that can act, but cannot run away.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "demo": "node --experimental-strip-types demo/scenario.ts",
+    "verify": "node --experimental-strip-types demo/adversary.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "adversary": "node --experimental-strip-types demo/adversary.ts"
+  },
+  "keywords": [
+    "ai-agents",
+    "governance",
+    "audit",
+    "policy",
+    "tamper-evident",
+    "llm"
+  ],
+  "files": [
+    "src",
+    "demo",
+    "README.md"
+  ]
+}
